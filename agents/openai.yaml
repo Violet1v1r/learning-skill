@@ -1,0 +1,3 @@
+interface:
+  display_name: "学习助手"
+  short_description: "围绕学习疑问直观讲解，用费曼式复述验证理解并持续积累学习文档"

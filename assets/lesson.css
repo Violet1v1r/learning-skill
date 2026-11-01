@@ -1,0 +1,97 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fffdf8, #171b22);
+  --ink: light-dark(#232a33, #e9edf3);
+  --muted-ink: light-dark(#56616e, #b4becb);
+  --surface: light-dark(#f2f5f8, #242b35);
+  --line: light-dark(#ced6df, #596574);
+  --link: light-dark(#005b9a, #97caff);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.8 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  overflow-wrap: anywhere;
+}
+
+main { width: min(100% - 2rem, 54rem); margin: 2.5rem auto 4rem; }
+header { margin-block-end: 2rem; }
+section { margin-block: 2rem; }
+h1, h2, h3 { line-height: 1.4; font-weight: 650; text-wrap: balance; }
+h1 { margin: .35rem 0 1rem; font-size: clamp(1.65rem, 4vw, 2.4rem); }
+h2 { margin: 0 0 .8rem; font-size: 1.35rem; }
+h3 { margin: 1.25rem 0 .6rem; font-size: 1.1rem; }
+p, ul, ol, dl, figure { margin: .8rem 0; }
+li + li { margin-block-start: .35rem; }
+a { color: var(--link); text-underline-offset: .2em; }
+.eyebrow { margin: 0; color: var(--muted-ink); font-size: .9rem; }
+.lead { font-size: 1.1rem; }
+figcaption, .sources { color: var(--muted-ink); font-size: .95rem; }
+
+.panel { padding: 1.1rem; border: 1px solid var(--line); border-radius: .6rem; }
+.panel > :first-child { margin-block-start: 0; }
+.panel > :last-child { margin-block-end: 0; }
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.compare > * { min-width: 0; }
+.note { padding: .8rem 1rem; border-inline-start: .25rem solid var(--line); background: var(--surface); }
+.controls { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-block: 1rem; }
+.controls label { display: grid; gap: .25rem; }
+.feedback { min-block-size: 1.8em; }
+.related { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-block: 1.5rem; }
+
+button, input, select, textarea { font: inherit; max-width: 100%; color: var(--ink); }
+button, select, textarea, input:not([type="range"]):not([type="checkbox"]):not([type="radio"]) {
+  min-block-size: 2.75rem;
+  padding: .45rem .75rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+}
+button { cursor: pointer; white-space: normal; }
+button:hover { background: var(--surface); }
+button:disabled { cursor: default; opacity: .6; }
+button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+:focus-visible { outline: .2rem solid var(--link); outline-offset: .2rem; }
+textarea { width: 100%; }
+input[type="range"] { width: min(100%, 20rem); }
+
+table { width: 100%; border-collapse: collapse; text-align: start; }
+th, td { padding: .6rem .7rem; border-block-end: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 650; }
+.table-scroll { max-width: 100%; overflow-x: auto; }
+code, pre { font-family: ui-monospace, Consolas, monospace; font-size: .92em; }
+pre { padding: 1rem; background: var(--surface); overflow-x: auto; }
+pre code { font-size: inherit; }
+img, video, canvas, svg { max-width: 100%; }
+img, video { height: auto; }
+details { margin-block: 1rem; }
+summary { cursor: pointer; }
+hr { margin-block: 2rem; border: 0; border-block-start: 1px solid var(--line); }
+[hidden] { display: none !important; }
+
+@media (max-width: 36rem) {
+  main { margin-block-start: 1.5rem; }
+  .compare { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+}
+
+@media print {
+  :root { color-scheme: light; --paper: #fff; --ink: #111; --muted-ink: #333; --surface: #f4f4f4; --line: #aaa; --link: #111; }
+  body { font-size: 11pt; }
+  main { width: 100%; margin: 0; }
+  h1, h2, h3 { break-after: avoid-page; }
+  figure, .panel, tr { break-inside: avoid-page; }
+  .compare { display: block; }
+  .compare > * + * { margin-block-start: 1rem; }
+  .table-scroll, pre { overflow: visible; }
+  pre { white-space: pre-wrap; }
+  button, input, select, textarea { display: none; }
+  a { text-decoration: underline; }
+}
